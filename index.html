@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Калькулятор доплаты за дежурства</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 400px;
+            margin: 40px auto;
+        }
+        input, button {
+            width: 100%;
+            margin: 8px 0;
+            padding: 8px;
+            font-size: 16px;
+        }
+        .result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Калькулятор доплаты</h2>
+
+<label>Зарплата в месяц</label>
+<input type="number" id="salary" step="0.01">
+
+<label>Рабочих дней в месяце</label>
+<input type="number" id="days">
+
+<label>Внерабочих часов</label>
+<input type="number" id="hours" step="0.1">
+
+<button onclick="calculate()">Рассчитать</button>
+
+<div class="result" id="result"></div>
+
+<script>
+function calculate() {
+    const x = parseFloat(document.getElementById("salary").value);
+    const y = parseInt(document.getElementById("days").value);
+    const z = parseFloat(document.getElementById("hours").value);
+
+    if (!x || !y || !z) {
+        document.getElementById("result").innerText = "Заполните все поля";
+        return;
+    }
+
+    const payment = (x / (y * 8)) * z * 2;
+
+    document.getElementById("result").innerText =
+        "Сумма к выплате: " + payment.toFixed(2);
+}
+</script>
+
+</body>
+</html>
